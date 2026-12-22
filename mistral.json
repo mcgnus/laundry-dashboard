@@ -4,7 +4,8 @@
   "name": "laundry-dashboard",
   "deployment": {
     "organizationId": "fd125f8a-9bdc-4ed3-8f65-f1aeca4dee84",
-    "workspaceId": "d5520a00-a5d1-413f-8ace-2a88ce47cf26"
+    "workspaceId": "d5520a00-a5d1-413f-8ace-2a88ce47cf26",
+    "appId": "01a29fea-89c4-71b3-b44e-49a972539056"
   },
   "modules": [
     {
