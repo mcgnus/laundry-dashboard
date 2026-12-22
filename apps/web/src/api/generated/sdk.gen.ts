@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { HealthData, HealthResponses } from './types.gen';
+import type { CollectLaundryCycleData, CollectLaundryCycleErrors, CollectLaundryCycleResponses, CreateBasketData, CreateBasketErrors, CreateBasketResponses, CreateLaundryOptionData, CreateLaundryOptionErrors, CreateLaundryOptionResponses, HealthData, HealthResponses, LaundryStateData, LaundryStateResponses, StartLaundryCycleData, StartLaundryCycleErrors, StartLaundryCycleResponses, UpdateBasketData, UpdateBasketErrors, UpdateBasketResponses, UpdateWasherData, UpdateWasherErrors, UpdateWasherResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -25,3 +25,80 @@ export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends 
  * service answers. ``degraded`` when one does not; the response is 200 either way.
  */
 export const health = <ThrowOnError extends boolean = false>(options?: Options<HealthData, ThrowOnError>): RequestResult<HealthResponses, unknown, ThrowOnError> => (options?.client ?? client).get<HealthResponses, unknown, ThrowOnError>({ url: '/api/health', ...options });
+
+/**
+ * Laundry State
+ */
+export const laundryState = <ThrowOnError extends boolean = false>(options?: Options<LaundryStateData, ThrowOnError>): RequestResult<LaundryStateResponses, unknown, ThrowOnError> => (options?.client ?? client).get<LaundryStateResponses, unknown, ThrowOnError>({ url: '/api/laundry', ...options });
+
+/**
+ * Create Basket
+ */
+export const createBasket = <ThrowOnError extends boolean = false>(options: Options<CreateBasketData, ThrowOnError>): RequestResult<CreateBasketResponses, CreateBasketErrors, ThrowOnError> => (options.client ?? client).post<CreateBasketResponses, CreateBasketErrors, ThrowOnError>({
+    url: '/api/laundry/baskets',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Update Basket
+ */
+export const updateBasket = <ThrowOnError extends boolean = false>(options: Options<UpdateBasketData, ThrowOnError>): RequestResult<UpdateBasketResponses, UpdateBasketErrors, ThrowOnError> => (options.client ?? client).patch<UpdateBasketResponses, UpdateBasketErrors, ThrowOnError>({
+    url: '/api/laundry/baskets/{basket_id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Start Cycle
+ */
+export const startLaundryCycle = <ThrowOnError extends boolean = false>(options: Options<StartLaundryCycleData, ThrowOnError>): RequestResult<StartLaundryCycleResponses, StartLaundryCycleErrors, ThrowOnError> => (options.client ?? client).post<StartLaundryCycleResponses, StartLaundryCycleErrors, ThrowOnError>({
+    url: '/api/laundry/cycles',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Collect Cycle
+ */
+export const collectLaundryCycle = <ThrowOnError extends boolean = false>(options: Options<CollectLaundryCycleData, ThrowOnError>): RequestResult<CollectLaundryCycleResponses, CollectLaundryCycleErrors, ThrowOnError> => (options.client ?? client).post<CollectLaundryCycleResponses, CollectLaundryCycleErrors, ThrowOnError>({
+    url: '/api/laundry/cycles/{cycle_id}/collect',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Create Option
+ */
+export const createLaundryOption = <ThrowOnError extends boolean = false>(options: Options<CreateLaundryOptionData, ThrowOnError>): RequestResult<CreateLaundryOptionResponses, CreateLaundryOptionErrors, ThrowOnError> => (options.client ?? client).post<CreateLaundryOptionResponses, CreateLaundryOptionErrors, ThrowOnError>({
+    url: '/api/laundry/options',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Update Washer
+ */
+export const updateWasher = <ThrowOnError extends boolean = false>(options: Options<UpdateWasherData, ThrowOnError>): RequestResult<UpdateWasherResponses, UpdateWasherErrors, ThrowOnError> => (options.client ?? client).patch<UpdateWasherResponses, UpdateWasherErrors, ThrowOnError>({
+    url: '/api/laundry/washer',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});

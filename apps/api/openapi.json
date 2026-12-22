@@ -1,6 +1,256 @@
 {
   "components": {
     "schemas": {
+      "ActiveCycleResponse": {
+        "properties": {
+          "basket_id": {
+            "title": "Basket Id",
+            "type": "integer"
+          },
+          "collection_status": {
+            "enum": [
+              "upcoming",
+              "due",
+              "overdue",
+              "unknown"
+            ],
+            "title": "Collection Status",
+            "type": "string"
+          },
+          "estimated_collection_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimated Collection At"
+          },
+          "hung_up_at": {
+            "format": "date-time",
+            "title": "Hung Up At",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "season": {
+            "enum": [
+              "spring",
+              "summer",
+              "autumn",
+              "winter"
+            ],
+            "title": "Season",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "basket_id",
+          "season",
+          "hung_up_at",
+          "estimated_collection_at",
+          "collection_status"
+        ],
+        "title": "ActiveCycleResponse",
+        "type": "object"
+      },
+      "BasketCreate": {
+        "properties": {
+          "location": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Location",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "status": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "status",
+          "location"
+        ],
+        "title": "BasketCreate",
+        "type": "object"
+      },
+      "BasketResponse": {
+        "properties": {
+          "active_cycle": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ActiveCycleResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "location": {
+            "title": "Location",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "status",
+          "location"
+        ],
+        "title": "BasketResponse",
+        "type": "object"
+      },
+      "BasketUpdate": {
+        "properties": {
+          "location": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status"
+          }
+        },
+        "title": "BasketUpdate",
+        "type": "object"
+      },
+      "CollectionCreate": {
+        "properties": {
+          "collected_at": {
+            "format": "date-time",
+            "title": "Collected At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "collected_at"
+        ],
+        "title": "CollectionCreate",
+        "type": "object"
+      },
+      "CycleCreate": {
+        "properties": {
+          "basket_id": {
+            "exclusiveMinimum": 0.0,
+            "title": "Basket Id",
+            "type": "integer"
+          },
+          "hung_up_at": {
+            "format": "date-time",
+            "title": "Hung Up At",
+            "type": "string"
+          },
+          "season": {
+            "enum": [
+              "spring",
+              "summer",
+              "autumn",
+              "winter"
+            ],
+            "title": "Season",
+            "type": "string"
+          }
+        },
+        "required": [
+          "basket_id",
+          "season",
+          "hung_up_at"
+        ],
+        "title": "CycleCreate",
+        "type": "object"
+      },
+      "CycleResponse": {
+        "properties": {
+          "basket_id": {
+            "title": "Basket Id",
+            "type": "integer"
+          },
+          "collected_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Collected At"
+          },
+          "hung_up_at": {
+            "format": "date-time",
+            "title": "Hung Up At",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "season": {
+            "enum": [
+              "spring",
+              "summer",
+              "autumn",
+              "winter"
+            ],
+            "title": "Season",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "basket_id",
+          "season",
+          "hung_up_at"
+        ],
+        "title": "CycleResponse",
+        "type": "object"
+      },
       "DependencyStatus": {
         "properties": {
           "configured": {
@@ -27,6 +277,19 @@
           }
         },
         "title": "DependencyStatus",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
         "type": "object"
       },
       "HealthResponse": {
@@ -64,6 +327,172 @@
         ],
         "title": "HealthResponse",
         "type": "object"
+      },
+      "LaundryStateResponse": {
+        "properties": {
+          "basket_status_options": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Basket Status Options",
+            "type": "array"
+          },
+          "baskets": {
+            "items": {
+              "$ref": "#/components/schemas/BasketResponse"
+            },
+            "title": "Baskets",
+            "type": "array"
+          },
+          "location_options": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Location Options",
+            "type": "array"
+          },
+          "washer_status": {
+            "title": "Washer Status",
+            "type": "string"
+          },
+          "washer_status_options": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Washer Status Options",
+            "type": "array"
+          }
+        },
+        "required": [
+          "washer_status",
+          "washer_status_options",
+          "basket_status_options",
+          "location_options",
+          "baskets"
+        ],
+        "title": "LaundryStateResponse",
+        "type": "object"
+      },
+      "OptionCreate": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "washer_status",
+              "basket_status",
+              "location"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "name"
+        ],
+        "title": "OptionCreate",
+        "type": "object"
+      },
+      "OptionResponse": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "kind": {
+            "enum": [
+              "washer_status",
+              "basket_status",
+              "location"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "name"
+        ],
+        "title": "OptionResponse",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      },
+      "WasherResponse": {
+        "properties": {
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "WasherResponse",
+        "type": "object"
+      },
+      "WasherUpdate": {
+        "properties": {
+          "status": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "WasherUpdate",
+        "type": "object"
       }
     }
   },
@@ -90,6 +519,276 @@
           }
         },
         "summary": "Report dependency status; always answers 200"
+      }
+    },
+    "/api/laundry": {
+      "get": {
+        "operationId": "laundry_state",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LaundryStateResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Laundry State"
+      }
+    },
+    "/api/laundry/baskets": {
+      "post": {
+        "operationId": "create_basket",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BasketCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BasketResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Basket"
+      }
+    },
+    "/api/laundry/baskets/{basket_id}": {
+      "patch": {
+        "operationId": "update_basket",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "basket_id",
+            "required": true,
+            "schema": {
+              "exclusiveMinimum": 0,
+              "title": "Basket Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BasketUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BasketResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Update Basket"
+      }
+    },
+    "/api/laundry/cycles": {
+      "post": {
+        "operationId": "start_laundry_cycle",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CycleCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CycleResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Start Cycle"
+      }
+    },
+    "/api/laundry/cycles/{cycle_id}/collect": {
+      "post": {
+        "operationId": "collect_laundry_cycle",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "cycle_id",
+            "required": true,
+            "schema": {
+              "exclusiveMinimum": 0,
+              "title": "Cycle Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CollectionCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CycleResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Collect Cycle"
+      }
+    },
+    "/api/laundry/options": {
+      "post": {
+        "operationId": "create_laundry_option",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OptionCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OptionResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Option"
+      }
+    },
+    "/api/laundry/washer": {
+      "patch": {
+        "operationId": "update_washer",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WasherUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WasherResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Update Washer"
       }
     }
   }

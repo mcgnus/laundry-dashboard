@@ -5,6 +5,145 @@ export type ClientOptions = {
 };
 
 /**
+ * ActiveCycleResponse
+ */
+export type ActiveCycleResponse = {
+    /**
+     * Basket Id
+     */
+    basket_id: number;
+    /**
+     * Collection Status
+     */
+    collection_status: 'upcoming' | 'due' | 'overdue' | 'unknown';
+    /**
+     * Estimated Collection At
+     */
+    estimated_collection_at: string | null;
+    /**
+     * Hung Up At
+     */
+    hung_up_at: string;
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Season
+     */
+    season: 'spring' | 'summer' | 'autumn' | 'winter';
+};
+
+/**
+ * BasketCreate
+ */
+export type BasketCreate = {
+    /**
+     * Location
+     */
+    location: string;
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Status
+     */
+    status: string;
+};
+
+/**
+ * BasketResponse
+ */
+export type BasketResponse = {
+    active_cycle?: ActiveCycleResponse | null;
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Location
+     */
+    location: string;
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Status
+     */
+    status: string;
+};
+
+/**
+ * BasketUpdate
+ */
+export type BasketUpdate = {
+    /**
+     * Location
+     */
+    location?: string | null;
+    /**
+     * Status
+     */
+    status?: string | null;
+};
+
+/**
+ * CollectionCreate
+ */
+export type CollectionCreate = {
+    /**
+     * Collected At
+     */
+    collected_at: string;
+};
+
+/**
+ * CycleCreate
+ */
+export type CycleCreate = {
+    /**
+     * Basket Id
+     */
+    basket_id: number;
+    /**
+     * Hung Up At
+     */
+    hung_up_at: string;
+    /**
+     * Season
+     */
+    season: 'spring' | 'summer' | 'autumn' | 'winter';
+};
+
+/**
+ * CycleResponse
+ */
+export type CycleResponse = {
+    /**
+     * Basket Id
+     */
+    basket_id: number;
+    /**
+     * Collected At
+     */
+    collected_at?: string | null;
+    /**
+     * Hung Up At
+     */
+    hung_up_at: string;
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Season
+     */
+    season: 'spring' | 'summer' | 'autumn' | 'winter';
+};
+
+/**
  * DependencyStatus
  */
 export type DependencyStatus = {
@@ -16,6 +155,16 @@ export type DependencyStatus = {
      * Reachable
      */
     reachable?: boolean | null;
+};
+
+/**
+ * HTTPValidationError
+ */
+export type HttpValidationError = {
+    /**
+     * Detail
+     */
+    detail?: Array<ValidationError>;
 };
 
 /**
@@ -38,6 +187,112 @@ export type HealthResponse = {
     status: 'ok' | 'degraded';
 };
 
+/**
+ * LaundryStateResponse
+ */
+export type LaundryStateResponse = {
+    /**
+     * Basket Status Options
+     */
+    basket_status_options: Array<string>;
+    /**
+     * Baskets
+     */
+    baskets: Array<BasketResponse>;
+    /**
+     * Location Options
+     */
+    location_options: Array<string>;
+    /**
+     * Washer Status
+     */
+    washer_status: string;
+    /**
+     * Washer Status Options
+     */
+    washer_status_options: Array<string>;
+};
+
+/**
+ * OptionCreate
+ */
+export type OptionCreate = {
+    /**
+     * Kind
+     */
+    kind: 'washer_status' | 'basket_status' | 'location';
+    /**
+     * Name
+     */
+    name: string;
+};
+
+/**
+ * OptionResponse
+ */
+export type OptionResponse = {
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Kind
+     */
+    kind: 'washer_status' | 'basket_status' | 'location';
+    /**
+     * Name
+     */
+    name: string;
+};
+
+/**
+ * ValidationError
+ */
+export type ValidationError = {
+    /**
+     * Context
+     */
+    ctx?: {
+        [key: string]: unknown;
+    };
+    /**
+     * Input
+     */
+    input?: unknown;
+    /**
+     * Location
+     */
+    loc: Array<string | number>;
+    /**
+     * Message
+     */
+    msg: string;
+    /**
+     * Error Type
+     */
+    type: string;
+};
+
+/**
+ * WasherResponse
+ */
+export type WasherResponse = {
+    /**
+     * Status
+     */
+    status: string;
+};
+
+/**
+ * WasherUpdate
+ */
+export type WasherUpdate = {
+    /**
+     * Status
+     */
+    status: string;
+};
+
 export type HealthData = {
     body?: never;
     path?: never;
@@ -53,3 +308,179 @@ export type HealthResponses = {
 };
 
 export type HealthResponse2 = HealthResponses[keyof HealthResponses];
+
+export type LaundryStateData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/laundry';
+};
+
+export type LaundryStateResponses = {
+    /**
+     * Successful Response
+     */
+    200: LaundryStateResponse;
+};
+
+export type LaundryStateResponse2 = LaundryStateResponses[keyof LaundryStateResponses];
+
+export type CreateBasketData = {
+    body: BasketCreate;
+    path?: never;
+    query?: never;
+    url: '/api/laundry/baskets';
+};
+
+export type CreateBasketErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type CreateBasketError = CreateBasketErrors[keyof CreateBasketErrors];
+
+export type CreateBasketResponses = {
+    /**
+     * Successful Response
+     */
+    201: BasketResponse;
+};
+
+export type CreateBasketResponse = CreateBasketResponses[keyof CreateBasketResponses];
+
+export type UpdateBasketData = {
+    body: BasketUpdate;
+    path: {
+        /**
+         * Basket Id
+         */
+        basket_id: number;
+    };
+    query?: never;
+    url: '/api/laundry/baskets/{basket_id}';
+};
+
+export type UpdateBasketErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type UpdateBasketError = UpdateBasketErrors[keyof UpdateBasketErrors];
+
+export type UpdateBasketResponses = {
+    /**
+     * Successful Response
+     */
+    200: BasketResponse;
+};
+
+export type UpdateBasketResponse = UpdateBasketResponses[keyof UpdateBasketResponses];
+
+export type StartLaundryCycleData = {
+    body: CycleCreate;
+    path?: never;
+    query?: never;
+    url: '/api/laundry/cycles';
+};
+
+export type StartLaundryCycleErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type StartLaundryCycleError = StartLaundryCycleErrors[keyof StartLaundryCycleErrors];
+
+export type StartLaundryCycleResponses = {
+    /**
+     * Successful Response
+     */
+    201: CycleResponse;
+};
+
+export type StartLaundryCycleResponse = StartLaundryCycleResponses[keyof StartLaundryCycleResponses];
+
+export type CollectLaundryCycleData = {
+    body: CollectionCreate;
+    path: {
+        /**
+         * Cycle Id
+         */
+        cycle_id: number;
+    };
+    query?: never;
+    url: '/api/laundry/cycles/{cycle_id}/collect';
+};
+
+export type CollectLaundryCycleErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type CollectLaundryCycleError = CollectLaundryCycleErrors[keyof CollectLaundryCycleErrors];
+
+export type CollectLaundryCycleResponses = {
+    /**
+     * Successful Response
+     */
+    200: CycleResponse;
+};
+
+export type CollectLaundryCycleResponse = CollectLaundryCycleResponses[keyof CollectLaundryCycleResponses];
+
+export type CreateLaundryOptionData = {
+    body: OptionCreate;
+    path?: never;
+    query?: never;
+    url: '/api/laundry/options';
+};
+
+export type CreateLaundryOptionErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type CreateLaundryOptionError = CreateLaundryOptionErrors[keyof CreateLaundryOptionErrors];
+
+export type CreateLaundryOptionResponses = {
+    /**
+     * Successful Response
+     */
+    201: OptionResponse;
+};
+
+export type CreateLaundryOptionResponse = CreateLaundryOptionResponses[keyof CreateLaundryOptionResponses];
+
+export type UpdateWasherData = {
+    body: WasherUpdate;
+    path?: never;
+    query?: never;
+    url: '/api/laundry/washer';
+};
+
+export type UpdateWasherErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type UpdateWasherError = UpdateWasherErrors[keyof UpdateWasherErrors];
+
+export type UpdateWasherResponses = {
+    /**
+     * Successful Response
+     */
+    200: WasherResponse;
+};
+
+export type UpdateWasherResponse = UpdateWasherResponses[keyof UpdateWasherResponses];
